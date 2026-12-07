@@ -1,0 +1,57 @@
+
+/* Заголовок и подзаголовок по центру */
+.screenshots {
+    text-align: center;
+    padding: 40px 20px 60px;
+}
+
+.screenshots h1 {
+    margin: 0 0 25px;
+    font-size: 52px;
+}
+
+.subtitle {
+    margin: 0 0 70px;
+    font-size: 20px;
+    color: #98a2ad;
+}
+
+/* Сетка: 3 карточки в ряд */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;                 /* расстояние между карточками */
+    max-width: 1300px;
+    margin: 0 auto;            /* центрируем всю сетку */
+}
+
+/* Сама карточка */
+.shot {
+    margin: 0;                 /* у figure есть отступ по умолчанию — убираем */
+    background: #141a20;
+    border: 1px solid #2b323a;
+    border-radius: 12px;       /* скруглённые углы */
+    overflow: hidden;          /* ВАЖНО: обрезает картинку по скруглению углов */
+}
+
+.shot img {
+    display: block;            /* убирает щель под картинкой */
+    width: 100%;
+    object-position: top;      /* крепим к верху, чтобы не обрезалось главное */
+}
+
+/* Тёмная полоса с подписью внизу */
+.shot figcaption {
+    padding: 18px 10px;
+    background: #12211f;       /* тёмно-зеленоватый оттенок, как на скриншоте */
+    color: #aeb8c2;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Адаптив: на узких экранах карточки в одну колонку */
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
